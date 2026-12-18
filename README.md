@@ -84,6 +84,7 @@ Tests d’erreur :
 corps vide {} → 400 ;
 autre organisateur ou participant → 403 ;
 événement ayant déjà commencé → 409.
+
 9. Supprimer un événement
 DELETE http://localhost:8000/events/<id>
 En-tête : X-CSRF-Token

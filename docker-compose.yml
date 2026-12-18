@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: eventhub
+      POSTGRES_PASSWORD: eventhub
+      POSTGRES_DB: eventhub
+      TZ: Europe/Paris
+    ports:
+      # "port de ta machine:port du conteneur"
+      # 5433 et pas 5432 : beaucoup de machines ont déjà un PostgreSQL local sur 5432
+      - "5433:5432"
+    volumes:
+      - eventhub-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventhub -d eventhub"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  eventhub-pgdata:
+ 
